@@ -5,24 +5,77 @@
 (function () {
   'use strict';
 
-  // — Formulário de contato: alterna entre formulário e mensagem de sucesso —
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  // — Formulário de contato: envia para o e-mail da professora via FormSubmit —
+  // Na primeira mensagem, o FormSubmit manda um e-mail de ativação para
+  // profclaudiabernava@gmail.com; só depois de confirmar o link as mensagens passam a chegar.
+  const CONTACT_ENDPOINT = 'https://formsubmit.co/ajax/profclaudiabernava@gmail.com';
+
   const form = document.getElementById('contact-form');
   const success = document.getElementById('contact-success');
   const resetButton = document.getElementById('contact-reset');
+  const errorBox = document.getElementById('contact-error');
+  const submitButton = document.getElementById('contact-submit');
 
   if (form && success && resetButton) {
-    form.addEventListener('submit', (event) => {
+    const submitLabel = submitButton ? submitButton.textContent : '';
+
+    const setSending = (sending) => {
+      if (!submitButton) return;
+      submitButton.disabled = sending;
+      submitButton.textContent = sending ? 'Enviando…' : submitLabel;
+    };
+
+    form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      form.hidden = true;
-      success.hidden = false;
-      resetButton.focus();
+      if (errorBox) errorBox.hidden = true;
+
+      const data = new FormData(form);
+      const nome = String(data.get('nome') || '').trim();
+      const email = String(data.get('email') || '').trim();
+      const assunto = String(data.get('assunto') || '').trim();
+      const mensagem = String(data.get('mensagem') || '').trim();
+
+      const payload = {
+        Nome: nome,
+        'E-mail': email,
+        Assunto: assunto || '(sem assunto)',
+        Mensagem: mensagem,
+        _subject: 'Contato pelo site' + (assunto ? ': ' + assunto : ` — ${nome}`),
+        _replyto: email,
+        _template: 'table',
+        _captcha: 'false',
+        _honey: String(data.get('_honey') || '')
+      };
+
+      setSending(true);
+      try {
+        const response = await fetch(CONTACT_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const result = await response.json().catch(() => ({}));
+        if (!response.ok || String(result.success) !== 'true') {
+          throw new Error(result.message || 'Falha no envio');
+        }
+
+        form.hidden = true;
+        success.hidden = false;
+        resetButton.focus();
+      } catch (error) {
+        if (errorBox) errorBox.hidden = false;
+      } finally {
+        setSending(false);
+      }
     });
 
     resetButton.addEventListener('click', () => {
       form.reset();
       success.hidden = true;
       form.hidden = false;
-      form.querySelector('input')?.focus();
+      form.querySelector('input:not([name="_honey"])')?.focus();
     });
   }
 
@@ -62,85 +115,66 @@
     revealItems.forEach((item) => item.classList.add('is-visible'));
   }
 
-  // — Livro 3D: ao passar o mouse, abre, folheia as páginas e fecha —
-  const book = document.querySelector('[data-book]');
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  // — Catálogo de livros: a miniatura clicada vira o livro em destaque —
+  const stage = document.getElementById('book-stage');
+  const catalogItems = document.querySelectorAll('[data-book-target]');
 
-  if (book && 'animate' in Element.prototype) {
-    const inner = book.querySelector('.book3d__inner');
-    const cover = book.querySelector('.book3d__cover');
-    const pageCount = Number(book.dataset.pages) || 6;
-    const layer = 1.2; // distância (px) entre as folhas na pilha
-    const ease = 'cubic-bezier(.45, .05, .35, 1)';
+  if (stage && catalogItems.length) {
+    const showBook = (id) => {
+      const next = stage.querySelector(`[data-book-id="${id}"]`);
+      if (!next) return;
 
-    // Folhas em branco, empilhadas sob a capa
-    const pages = Array.from({ length: pageCount }, (_, i) => {
-      const page = document.createElement('div');
-      page.className = 'book3d__page';
-      page.setAttribute('aria-hidden', 'true');
-      inner.insertBefore(page, cover);
-      return { el: page, z: (pageCount - i) * layer };
-    });
+      catalogItems.forEach((item) => {
+        item.setAttribute('aria-pressed', String(item.dataset.bookTarget === id));
+      });
 
-    const coverZ = (pageCount + 1) * layer;
-    const turn = (deg, z) => `rotateY(${deg}deg) translateZ(${z}px)`;
+      if (next.hidden) {
+        stage.querySelectorAll('[data-book-id]').forEach((book) => { book.hidden = book !== next; });
+        next.classList.remove('is-entering');
+        void next.offsetWidth; // reinicia a animação de entrada
+        next.classList.add('is-entering');
+      }
 
-    pages.forEach(({ el, z }) => { el.style.transform = turn(0, z); });
-    cover.style.transform = turn(0, coverZ);
-
-    // Linha do tempo (ms)
-    const OPEN_AT = 300, OPEN_TIME = 800;
-    const FLIP_AT = OPEN_AT + OPEN_TIME, FLIP_GAP = 260, FLIP_TIME = 650;
-    const HOLD_UNTIL = FLIP_AT + (pageCount - 1) * FLIP_GAP + FLIP_TIME + 350;
-    const BACK_GAP = 90, BACK_TIME = 450;
-    const CLOSE_AT = HOLD_UNTIL + (pageCount - 1) * BACK_GAP + 350, CLOSE_TIME = 750;
-    const TOTAL = CLOSE_AT + CLOSE_TIME + 450;
-    const at = (ms) => ms / TOTAL;
-
-    // Gira uma folha (ou a capa) para a esquerda e depois a devolve
-    const flip = (el, z, openAt, openTime, closeAt, closeTime) => el.animate([
-      { transform: turn(0, z), offset: 0 },
-      { transform: turn(0, z), offset: at(openAt), easing: ease },
-      { transform: turn(-180, z), offset: at(openAt + openTime) },
-      { transform: turn(-180, z), offset: at(closeAt), easing: ease },
-      { transform: turn(0, z), offset: at(closeAt + closeTime) },
-      { transform: turn(0, z), offset: 1 }
-    ], { duration: TOTAL }).finished;
-
-    let playing = false;
-
-    const play = async () => {
-      if (playing || reducedMotion.matches) return;
-      playing = true;
-
-      // Aberto, o livro ocupa o dobro da largura: centraliza e reduz se faltar espaço
-      const available = book.parentElement.clientWidth * 0.96;
-      const scale = Math.min(1, available / (book.offsetWidth * 2));
-      const open = `translateX(${scale * 50}%) scale(${scale}) rotateX(8deg) rotate(0deg)`;
-      const closed = 'translateX(0%) scale(1) rotateX(0deg) rotate(-2deg)';
-
-      const animations = [
-        inner.animate([
-          { transform: closed, offset: 0, easing: ease },
-          { transform: open, offset: at(OPEN_AT + 300) },
-          { transform: open, offset: at(CLOSE_AT + CLOSE_TIME - 200), easing: ease },
-          { transform: closed, offset: 1 }
-        ], { duration: TOTAL }).finished,
-        flip(cover, coverZ, OPEN_AT, OPEN_TIME, CLOSE_AT, CLOSE_TIME),
-        ...pages.map(({ el, z }, i) => flip(
-          el, z,
-          FLIP_AT + i * FLIP_GAP, FLIP_TIME,
-          HOLD_UNTIL + (pageCount - 1 - i) * BACK_GAP, BACK_TIME
-        ))
-      ];
-
-      try { await Promise.all(animations); } catch (e) { /* animação cancelada */ }
-      playing = false;
+      // Leva o destaque para a tela, se estiver fora de vista
+      const top = stage.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.5) {
+        stage.scrollIntoView({ behavior: reducedMotion.matches ? 'auto' : 'smooth', block: 'start' });
+      }
     };
 
-    book.addEventListener('pointerenter', play);
-    book.addEventListener('click', play);
+    catalogItems.forEach((item) => {
+      item.addEventListener('click', () => showBook(item.dataset.bookTarget));
+    });
   }
+
+  // — Cards de curso: viram como uma carta e mostram "Em breve" no verso —
+  document.querySelectorAll('[data-flip-card]').forEach((card) => {
+    const front = card.querySelector('.course-card__front');
+    const back = card.querySelector('.course-card__back');
+    const cta = card.querySelector('.course-card__cta');
+    const returnButton = card.querySelector('.course-card__return');
+    const backFocusables = back.querySelectorAll('a, button');
+
+    const setFlipped = (flipped, moveFocus) => {
+      card.classList.toggle('is-flipped', flipped);
+      front.setAttribute('aria-hidden', String(flipped));
+      back.setAttribute('aria-hidden', String(!flipped));
+      cta.tabIndex = flipped ? -1 : 0;
+      cta.setAttribute('aria-expanded', String(flipped));
+      backFocusables.forEach((el) => { el.tabIndex = flipped ? 0 : -1; });
+      if (moveFocus) (flipped ? returnButton : cta)?.focus({ preventScroll: true });
+    };
+
+    card.addEventListener('click', (event) => {
+      if (event.target.closest('a')) return; // links do verso navegam normalmente
+      const fromKeyboard = event.detail === 0;
+      setFlipped(!card.classList.contains('is-flipped'), fromKeyboard);
+    });
+
+    card.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && card.classList.contains('is-flipped')) setFlipped(false, true);
+    });
+  });
 
   // — Ano atual no rodapé —
   const year = document.getElementById('year');

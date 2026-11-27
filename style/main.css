@@ -344,13 +344,13 @@
   padding-block: 24px;
 }
 
-/* Livro 3D — capa, páginas em branco e contracapa giram pela lombada (borda esquerda).
-   A sequência abrir → folhear → fechar é animada em js/main.js. */
+/* Capa do livro em destaque, levemente inclinada, com a contracapa fazendo sombra */
 .book3d {
   --book-paper: #fbf8f1;
   --book-radius: 2px 6px 6px 2px;
   width: min(320px, 80%);
-  aspect-ratio: 729 / 1165;
+  /* proporção da capa de cada livro (definida no HTML) */
+  aspect-ratio: var(--book-ratio, 626 / 1000);
   perspective: 2000px;
 }
 
@@ -363,8 +363,7 @@
 }
 
 .book3d__back,
-.book3d__cover,
-.book3d__page {
+.book3d__cover {
   position: absolute;
   transform-origin: left center;
   transform-style: preserve-3d;
@@ -390,45 +389,6 @@
   height: 100%;
   border-radius: var(--book-radius);
   backface-visibility: hidden;
-}
-
-/* Verso da capa (guarda) */
-.book3d__cover::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: 6px 2px 2px 6px;
-  background: linear-gradient(to left, color-mix(in srgb, var(--color-text) 14%, transparent), transparent 10%), var(--color-surface);
-  transform: rotateY(180deg);
-  backface-visibility: hidden;
-}
-
-/* Páginas: um pouco menores que a capa, com sombra junto à lombada */
-.book3d__page {
-  top: 1.5%;
-  bottom: 1.5%;
-  left: 0;
-  width: 97%;
-}
-
-.book3d__page::before,
-.book3d__page::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  backface-visibility: hidden;
-  border: 1px solid color-mix(in srgb, var(--color-text) 8%, transparent);
-}
-
-.book3d__page::before {
-  border-radius: 0 3px 3px 0;
-  background: linear-gradient(to right, color-mix(in srgb, var(--color-text) 12%, transparent), transparent 12%), var(--book-paper);
-}
-
-.book3d__page::after {
-  border-radius: 3px 0 0 3px;
-  background: linear-gradient(to left, color-mix(in srgb, var(--color-text) 12%, transparent), transparent 12%), var(--book-paper);
-  transform: rotateY(180deg);
 }
 
 .book__info {
@@ -467,45 +427,120 @@
   margin-top: 8px;
 }
 
-.upcoming {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 24px;
-  align-items: center;
-  padding: 24px 28px;
-  border: 1px dashed var(--color-accent-2);
-  border-radius: var(--radius-md);
+/* Destaque: o livro selecionado no catálogo aparece aqui */
+.book-stage {
+  scroll-margin-top: 110px;
 }
 
-.upcoming__mark {
-  width: 48px;
-  aspect-ratio: 2 / 3;
-  border: 1px solid var(--color-accent-2);
-  border-radius: 1px 3px 3px 1px;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-heading);
-  font-size: 22px;
-  color: var(--color-accent-2);
+.book.is-entering {
+  animation: book-enter .6s ease both;
 }
 
-.upcoming__body {
+@keyframes book-enter {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+/* Catálogo — miniaturas das capas */
+.catalog {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--color-divider);
 }
 
-.upcoming__body .kicker {
-  font-size: 11px;
+.catalog__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px 24px;
+  flex-wrap: wrap;
 }
 
-.upcoming__title {
+.catalog__hint {
   font-family: var(--font-heading);
-  font-size: 24px;
+  font-style: italic;
+  font-size: 17px;
 }
 
-.upcoming__text {
-  font-size: 15px;
+.catalog__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 170px));
+  gap: 32px;
+}
+
+.catalog__item {
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: var(--color-text);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.catalog__cover {
+  display: block;
+  aspect-ratio: 2 / 3;
+  border-radius: 2px 5px 5px 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  outline: 2px solid transparent;
+  outline-offset: 5px;
+  transition: transform .3s ease, box-shadow .3s ease, outline-color .3s ease;
+}
+
+.catalog__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: filter .3s ease;
+}
+
+.catalog__item[aria-pressed="false"] .catalog__cover img {
+  filter: saturate(.6) brightness(.95);
+}
+
+.catalog__item:hover .catalog__cover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+.catalog__item:hover .catalog__cover img {
+  filter: none;
+}
+
+.catalog__item[aria-pressed="true"] .catalog__cover {
+  outline-color: var(--color-accent);
+}
+
+.catalog__item:focus-visible {
+  outline: none;
+}
+
+.catalog__item:focus-visible .catalog__cover {
+  outline-color: var(--color-accent-2);
+}
+
+.catalog__title {
+  font-family: var(--font-heading);
+  font-size: 17px;
+  line-height: 1.2;
+  text-wrap: balance;
+}
+
+.catalog__item[aria-pressed="true"] .catalog__title {
+  color: var(--color-accent);
 }
 
 /* — Cursos — */
@@ -558,7 +593,30 @@
   --card-color: var(--color-accent);
   --card-number: var(--color-accent-300);
   --card-rule: var(--color-accent-2);
+  --card-back: var(--color-accent-900);
   position: relative;
+  perspective: 1400px;
+  cursor: pointer;
+}
+
+/* As duas faces ocupam a mesma célula: o card fica com a altura da maior */
+.course-card__inner {
+  display: grid;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform .8s cubic-bezier(.45, .05, .35, 1), translate .3s ease;
+}
+
+.course-card:hover .course-card__inner {
+  translate: 0 -4px;
+}
+
+.course-card.is-flipped .course-card__inner {
+  transform: rotateY(180deg);
+}
+
+.course-card__face {
+  grid-area: 1 / 1;
   padding: 40px 36px;
   border: 1px solid var(--card-color);
   border-radius: var(--radius-lg);
@@ -566,18 +624,82 @@
   display: flex;
   flex-direction: column;
   gap: 16px;
-  transition: transform .3s ease, box-shadow .3s ease;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition: box-shadow .3s ease;
 }
 
-.course-card:hover {
-  transform: translateY(-4px);
+.course-card:hover .course-card__face {
   box-shadow: var(--shadow-md);
+}
+
+.course-card__cta {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+/* Verso da carta */
+.course-card__back {
+  transform: rotateY(180deg);
+  justify-content: center;
+  background: var(--card-back);
+  border-color: var(--card-back);
+  color: var(--color-on-dark);
+}
+
+.course-card__back .course-card__label {
+  color: var(--color-accent-2-300);
+}
+
+.course-card__soon {
+  font-family: var(--font-heading);
+  font-size: clamp(44px, 5vw, 60px);
+  line-height: 1;
+}
+
+.course-card__soon em {
+  color: var(--color-accent-2-300);
+}
+
+.course-card__back .rule {
+  background: var(--color-accent-2-300);
+}
+
+.course-card__back-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--color-on-dark-muted);
+}
+
+.course-card__back-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+
+.course-card__back .btn-primary {
+  color: var(--color-on-dark);
+  border-color: var(--color-accent-2-300);
+}
+
+.course-card__back .btn-primary:hover {
+  background: color-mix(in srgb, var(--color-on-dark) 10%, transparent);
+}
+
+.course-card__back .btn-ghost {
+  color: var(--color-accent-2-300);
+}
+
+.course-card__back .btn-ghost:hover {
+  background: color-mix(in srgb, var(--color-on-dark) 10%, transparent);
 }
 
 .course-card--alt {
   --card-color: var(--color-accent-2);
   --card-number: var(--color-accent-2-300);
   --card-rule: var(--color-accent);
+  --card-back: var(--color-accent-2-700);
 }
 
 .course-card__head {
@@ -849,6 +971,81 @@
   font-size: 18px;
 }
 
+/* Canais diretos com a escritora */
+.contact-channels {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  border-top: 1px solid var(--color-divider);
+  padding-top: 24px;
+}
+
+.contact-channels .kicker {
+  font-size: 11px;
+  letter-spacing: .22em;
+}
+
+.contact-channel {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--color-divider);
+  border-radius: var(--radius-md);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.contact-channel:hover {
+  color: var(--color-text);
+  border-color: var(--color-accent);
+  background: color-mix(in srgb, var(--color-accent) 7%, transparent);
+}
+
+.contact-channel .badge-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+}
+
+.contact-channel__body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.contact-channel__label {
+  font-size: 11px;
+  letter-spacing: .16em;
+  text-transform: uppercase;
+  color: var(--color-neutral-700);
+}
+
+.contact-channel__value {
+  font-family: var(--font-heading);
+  font-size: 20px;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.contact-form__honey {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-form__error {
+  font-size: 14px;
+  line-height: 1.6;
+  color: #8a2b1d;
+  padding-left: 12px;
+  border-left: 2px solid currentColor;
+}
+
 .contact-form {
   position: relative;
   display: flex;
@@ -948,6 +1145,14 @@
   .hero__seal-ring {
     animation: none;
   }
+
+  .book.is-entering {
+    animation: none;
+  }
+
+  .course-card__inner {
+    transition: none;
+  }
 }
 
 /* — Responsivo — */
@@ -1004,17 +1209,12 @@
     padding-block: 72px;
   }
 
-  .upcoming {
-    grid-template-columns: auto 1fr;
-    padding: 20px;
+  .catalog__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
   }
 
-  .upcoming .btn {
-    grid-column: 1 / -1;
-    justify-self: start;
-  }
-
-  .course-card {
+  .course-card__face {
     padding: 32px 24px;
   }
 }
