@@ -742,6 +742,342 @@
   line-height: 1.7;
 }
 
+/* — Trabalho — */
+.work {
+  padding-block: 104px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 40px;
+  text-align: center;
+}
+
+.work__head {
+  align-items: center;
+  max-width: 640px;
+}
+
+.work__lead {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.work__links {
+  width: 100%;
+  max-width: 520px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.work__link {
+  width: 100%;
+  gap: 12px;
+  padding-block: 18px;
+  border-radius: 999px;
+  border-color: color-mix(in srgb, var(--color-text) 22%, transparent);
+}
+
+.work__link svg {
+  color: var(--color-accent);
+}
+
+.work__link:hover {
+  border-color: var(--color-accent);
+}
+
+/* — Página Livros (catálogo) — */
+.shop {
+  padding-block: 88px 112px;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+
+.shop__head {
+  max-width: 680px;
+}
+
+.shop__lead {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
+.shop__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid var(--color-divider);
+}
+
+.shop__tab {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 16px;
+  padding: 9px 18px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-divider);
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background-color .2s ease, color .2s ease, border-color .2s ease;
+}
+
+.shop__tab:hover {
+  border-color: var(--color-accent);
+  color: var(--color-accent);
+}
+
+.shop__tab[aria-pressed="true"] {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.shop__grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  gap: 40px 28px;
+}
+
+.product[hidden] {
+  display: none;
+}
+
+.product__open {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.product__cover {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  border-radius: 2px 6px 6px 2px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.product__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Capa provisória (enquanto não há imagem da capa) */
+.product__cover--text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18% 12% 14%;
+  background: var(--color-accent-900);
+  color: var(--color-on-dark);
+  text-align: center;
+}
+
+.product__cover--alt {
+  background: var(--color-accent-2-700);
+}
+
+.product__cover-title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: clamp(18px, 2vw, 24px);
+  line-height: 1.15;
+}
+
+.product__cover-author {
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--color-on-dark-muted);
+}
+
+.product__open:hover .product__cover,
+.product__open:focus-visible .product__cover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-lg);
+}
+
+.product__body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product__publisher {
+  font-size: 11px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--color-accent-2);
+}
+
+.product__title {
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.product__meta {
+  font-size: 14px;
+  color: var(--color-neutral-700);
+}
+
+.product__cta {
+  margin-top: 4px;
+  font-family: var(--font-heading);
+  font-weight: var(--font-heading-weight);
+  font-size: 16px;
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-color: transparent;
+  transition: text-decoration-color .2s ease;
+}
+
+.product__open:hover .product__cta {
+  text-decoration-color: currentColor;
+}
+
+/* Modal do livro */
+.modal {
+  width: min(760px, calc(100% - 32px));
+  max-height: calc(100vh - 32px);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: var(--color-bg);
+  color: var(--color-text);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal::backdrop {
+  background: color-mix(in srgb, var(--color-accent-900) 70%, transparent);
+  backdrop-filter: blur(3px);
+}
+
+.modal__inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 220px) 1fr;
+  gap: 32px;
+  padding: 40px;
+}
+
+.modal__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--color-text);
+  cursor: pointer;
+}
+
+.modal__close:hover {
+  background: color-mix(in srgb, var(--color-text) 8%, transparent);
+}
+
+.modal__cover .product__cover {
+  box-shadow: var(--shadow-lg);
+}
+
+.modal__content {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-items: flex-start;
+  padding-right: 24px;
+}
+
+.modal__title {
+  font-size: clamp(26px, 3vw, 34px);
+  line-height: 1.1;
+}
+
+.modal__details {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.modal__tagline {
+  font-style: italic;
+  color: var(--color-accent);
+}
+
+.modal__text {
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.modal__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (max-width: 640px) {
+  .modal__inner {
+    grid-template-columns: 1fr;
+    padding: 32px 24px;
+    gap: 24px;
+  }
+
+  .modal__cover {
+    width: 150px;
+  }
+}
+
+/* — Página Artigos e Reflexões (em breve) — */
+.soon {
+  min-height: 60vh;
+  padding-block: 120px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 36px;
+  text-align: center;
+}
+
+.soon__head {
+  align-items: center;
+  max-width: 620px;
+}
+
+.soon__head>.rule {
+  width: 64px;
+}
+
+.soon__lead {
+  font-size: 17px;
+  line-height: 1.65;
+}
+
 /* — Sobre — */
 .about {
   padding-block: 112px;
@@ -791,6 +1127,10 @@
 
 .about__note h3 {
   font-size: 22px;
+}
+
+.about__motto em {
+  color: var(--color-accent);
 }
 
 .about__note p {

@@ -31,9 +31,11 @@
         </a>
         <div class="nav__links">
           <a href="#inicio" class="nav__link">Início</a>
-          <a href="#livros" class="nav__link">Livros</a>
+          <a href="livros.html" class="nav__link">Livros</a>
           <a href="#cursos" class="nav__link">Cursos</a>
+          <a href="#trabalho" class="nav__link">Trabalho</a>
           <a href="#sobre" class="nav__link">Sobre</a>
+          <a href="artigos.html" class="nav__link">Artigos e Reflexões</a>
           <a href="#contato" class="btn btn-primary btn-sm">Contato</a>
         </div>
       </nav>
@@ -43,7 +45,6 @@
 
       <!-- Início -->
       <section id="inicio" class="hero container">
-        <div class="hero__ghost" aria-hidden="true">conhecimento</div>
 
         <div class="hero__content">
           <div class="hero__kicker kicker">Educação • Sociologia • Literatura</div>
@@ -126,80 +127,84 @@
         <!-- Livro em destaque: só um <article> fica visível; o catálogo abaixo troca qual (js/main.js) -->
         <div class="book-stage reveal" id="book-stage">
 
-        <article class="book" id="livro-dias-costurados" data-book-id="dias-costurados">
-          <div class="book__cover-wrap">
-            <div class="book3d" style="--book-ratio: 626 / 1000">
-              <div class="book3d__inner">
-                <div class="book3d__back" aria-hidden="true"></div>
-                <div class="book3d__cover">
-                  <img class="book__cover" src="assets/images/capa-dias-costurados.png"
-                    alt="Capa do livro Os Dias Costurados em Silêncio">
+          <article class="book" id="livro-dias-costurados" data-book-id="dias-costurados">
+            <div class="book__cover-wrap">
+              <div class="book3d" style="--book-ratio: 626 / 1000">
+                <div class="book3d__inner">
+                  <div class="book3d__back" aria-hidden="true"></div>
+                  <div class="book3d__cover">
+                    <img class="book__cover" src="assets/images/capa-dias-costurados.png"
+                      alt="Capa do livro Os Dias Costurados em Silêncio">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="book__info">
-            <span class="tag tag-accent">Literatura memorialista</span>
-            <h3 class="book__title">Os Dias Costurados em Silêncio</h3>
-            <p class="book__tagline">Memórias, afetos e permanências.</p>
-            <p class="book__text justify">Há lembranças que o tempo não apaga. Permanecem nos objetos, nos gestos, nas
-              casas, nos caminhos de terra, no cheiro do café e nas mãos que sustentaram a vida em silêncio.</p>
-            <div class="book__actions">
-              <a href="https://a.co/d/0iwnmRiZ" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Comprar
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
-              <a href="https://a.co/d/02WrhRlz" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Versão Kindle
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
+            <div class="book__info">
+              <span class="tag tag-accent">Literatura memorialista</span>
+              <h3 class="book__title">Os Dias Costurados em Silêncio</h3>
+              <p class="book__tagline">Memórias, afetos e permanências.</p>
+              <p class="book__text justify">Há lembranças que o tempo não apaga. Permanecem nos objetos, nos gestos, nas
+                casas, nos caminhos de terra, no cheiro do café e nas mãos que sustentaram a vida em silêncio.</p>
+              <div class="book__actions">
+                <a href="https://a.co/d/0iwnmRiZ" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Comprar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://a.co/d/02WrhRlz" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Versão Kindle
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
-        <article class="book" id="livro-metodologia-ia" data-book-id="metodologia-ia" hidden>
-          <div class="book__cover-wrap">
-            <div class="book3d" style="--book-ratio: 1000 / 1499">
-              <div class="book3d__inner">
-                <div class="book3d__back" aria-hidden="true"></div>
-                <div class="book3d__cover">
-                  <img class="book__cover" src="assets/images/capa-metodologia-ia.jpg"
-                    alt="Capa do livro Metodologia da Pesquisa na Era da Inteligência Artificial">
+          <article class="book" id="livro-metodologia-ia" data-book-id="metodologia-ia" hidden>
+            <div class="book__cover-wrap">
+              <div class="book3d" style="--book-ratio: 1000 / 1499">
+                <div class="book3d__inner">
+                  <div class="book3d__back" aria-hidden="true"></div>
+                  <div class="book3d__cover">
+                    <img class="book__cover" src="assets/images/capa-metodologia-ia.jpg"
+                      alt="Capa do livro Metodologia da Pesquisa na Era da Inteligência Artificial">
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
-          <div class="book__info">
-            <span class="tag tag-accent">Metodologia científica</span>
-            <h3 class="book__title">Metodologia da Pesquisa na Era da Inteligência Artificial</h3>
-            <p class="book__tagline">Ética, autoria e cidadania na produção do conhecimento.</p>
-            <p class="book__text justify">Como pesquisar e escrever com rigor em tempos de inteligência artificial:
-              usar as novas ferramentas com responsabilidade, preservar a autoria e compreender a produção do
-              conhecimento como prática ética e cidadã.</p>
-            <div class="book__actions">
-              <a href="https://a.co/d/09zD1hjX" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Comprar
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
-              <a href="https://a.co/d/0aXg1zq3" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Versão Kindle
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
-                  stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M7 17 17 7" />
-                  <path d="M7 7h10v10" />
-                </svg>
-              </a>
+            <div class="book__info">
+              <span class="tag tag-accent">Metodologia científica</span>
+              <h3 class="book__title">Metodologia da Pesquisa na Era da Inteligência Artificial</h3>
+              <p class="book__tagline">Ética, autoria e cidadania na produção do conhecimento.</p>
+              <p class="book__text justify">Como pesquisar e escrever com rigor em tempos de inteligência artificial:
+                usar as novas ferramentas com responsabilidade, preservar a autoria e compreender a produção do
+                conhecimento como prática ética e cidadã.</p>
+              <div class="book__actions">
+                <a href="https://a.co/d/09zD1hjX" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Comprar
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+                <a href="https://a.co/d/0aXg1zq3" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Versão Kindle
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M7 17 17 7" />
+                    <path d="M7 7h10v10" />
+                  </svg>
+                </a>
+              </div>
             </div>
-          </div>
-        </article>
+          </article>
 
         </div>
 
@@ -208,6 +213,7 @@
           <div class="catalog__head">
             <span class="kicker">Catálogo</span>
             <span class="catalog__hint muted">Selecione um livro para ver os detalhes</span>
+            <a href="livros.html" class="btn btn-ghost btn-sm">Ver catálogo completo</a>
           </div>
           <ul class="catalog__list" role="list">
             <li>
@@ -310,6 +316,46 @@
         </div>
       </section>
 
+      <!-- Trabalho -->
+      <section id="trabalho" class="work container">
+        <div class="section-head work__head reveal">
+          <span class="kicker">Pesquisa • Ensino • Divulgação</span>
+          <h2 class="section-title">Conheça e acompanhe <em>meu trabalho</em></h2>
+          <p class="work__lead muted">Trajetória acadêmica, produção científica e divulgação do conhecimento.</p>
+        </div>
+        <div class="work__links reveal">
+          <a href="https://lattes.cnpq.br/9061760740009940" class="btn btn-secondary btn-lg work__link" target="_blank"
+            rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 10 12 5 2 10l10 5 10-5z" />
+              <path d="M6 12v5c3 3 9 3 12 0v-5" />
+              <path d="M22 10v6" />
+            </svg>
+            Currículo Lattes
+          </a>
+          <a href="https://scholar.google.com/citations?user=cXblKpIAAAAJ&amp;hl=pt-BR"
+            class="btn btn-secondary btn-lg work__link" target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+              <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+            </svg>
+            Google Acadêmico
+          </a>
+          <a href="https://www.instagram.com/professoraclaudiabernava/" class="btn btn-secondary btn-lg work__link"
+            target="_blank" rel="noopener noreferrer">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+              stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="2" y="2" width="20" height="20" rx="5" />
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+            </svg>
+            Instagram profissional
+          </a>
+        </div>
+      </section>
+
       <!-- Sobre -->
       <section id="sobre" class="about container">
         <figure class="reveal">
@@ -320,15 +366,23 @@
           <span class="about__roles">Professora • Pesquisadora • Escritora</span>
           <h2 class="section-title">Educação, reflexão <em>e formação humana</em></h2>
           <span class="rule"></span>
-          <p class="about__text justify">Cláudia Bernava é doutora em Educação, mestre em História, socióloga e
-            professora universitária. Sua atuação articula educação, sociologia, história, literatura e metodologia
-            científica.</p>
-          <p class="about__text justify">Seu trabalho busca aproximar conhecimento acadêmico, pensamento crítico e
-            formação humana, em diálogo com leitores, estudantes, professores e diferentes públicos.</p>
+          <p class="about__text justify"><strong>Cláudia Maria Bernava Aguillar</strong> é professora universitária,
+            pesquisadora e escritora. Doutora em Educação e mestre em História, possui graduação em Ciências Sociais e
+            Gestão Pública, com especializações em Gestão Empresarial, Gestão de Pessoas e Marketing.</p>
+          <p class="about__text justify">Docente da Faculdade de Tecnologia de Garça (Fatec), do Centro Paula Souza,
+            desenvolve atividades de ensino, pesquisa e orientação científica. Seus estudos abrangem a Sociologia, a
+            Educação, a Metodologia da Pesquisa Científica, as relações de trabalho, a democracia e a cidadania,
+            incluindo a análise crítica dos impactos sociais, educacionais, éticos e organizacionais da inteligência
+            artificial.</p>
+          <p class="about__text justify">Como escritora, transita entre a produção científica e a literatura,
+            explorando os desafios da sociedade contemporânea, a memória, as subjetividades e a complexidade das
+            relações humanas.</p>
+          <p class="about__text justify">Atua também na divulgação científica e cultural nas redes sociais, aproximando
+            a Sociologia, a Filosofia, a História, a Literatura e o Cinema do cotidiano.</p>
+          <p class="about__text justify">Sua trajetória é marcada pelo compromisso com a democratização do
+            conhecimento, a formação humana, a autonomia intelectual e o pensamento crítico.</p>
           <div class="about__note">
-            <h3>Conhecimento, educação e formação humana</h3>
-            <p class="muted">Uma trajetória construída entre a docência universitária, a pesquisa, a escrita e a
-              divulgação do conhecimento, conectando reflexão acadêmica e vida social.</p>
+            <h3 class="about__motto">Conhecimento para compreender o mundo. <em>Educação para transformá-lo.</em></h3>
           </div>
         </div>
       </section>
@@ -342,14 +396,10 @@
           <div class="editorial__content reveal">
             <span class="kicker">Livros • Conhecimento • Autoria</span>
             <h2 class="editorial__title">Bernal Editorial</h2>
-            <p class="editorial__text justify">A Bernal Editorial reúne projetos autorais voltados à literatura,
-              educação e produção de conhecimento. No site, a editora aparece como marca editorial dos livros e como
-              espaço de novos lançamentos.</p>
-            <div class="editorial__note">
-              <h3>Uma marca editorial com identidade própria.</h3>
-              <p>A Bernal Editorial nasce como espaço de publicação, circulação de ideias e construção autoral, reunindo
-                literatura, educação e conhecimento em uma identidade editorial própria.</p>
-            </div>
+            <p class="editorial__text justify">A <strong>Bernal Editorial</strong> é um projeto editorial independente
+              dedicado à literatura, à educação, às ciências humanas e à metodologia científica.</p>
+            <p class="editorial__text justify">Sua proposta é promover a circulação do conhecimento, valorizar a
+              produção autoral e incentivar o pensamento crítico, articulando ciência, cultura e formação humana.</p>
             <a href="https://www.instagram.com/professoraclaudiabernava?xtok=ZDNlZDc0MzIxNw=="
               class="btn btn-secondary">Conheça as publicações</a>
           </div>
@@ -445,7 +495,8 @@
             </div>
             <p class="contact-form__error" id="contact-error" role="alert" hidden>Não foi possível enviar a mensagem
               agora. Tente novamente ou escreva para
-              <a href="mailto:profclaudiabernava@gmail.com">profclaudiabernava@gmail.com</a>.</p>
+              <a href="mailto:profclaudiabernava@gmail.com">profclaudiabernava@gmail.com</a>.
+            </p>
             <button type="submit" class="btn btn-primary btn-block" id="contact-submit">Enviar mensagem</button>
           </form>
         </div>

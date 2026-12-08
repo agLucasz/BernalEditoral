@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Livros · Professora Cláudia Bernava</title>
+  <meta name="description"
+    content="Catálogo de livros de Cláudia Bernava: publicações da Bernal Editorial e de outras editoras.">
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="icon" type="image/png" href="assets/images/bernal-logo.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="style/global.css">
+  <link rel="stylesheet" href="style/main.css">
+</head>
+
+<body>
+  <div class="page">
+
+    <!-- Cabeçalho -->
+    <header class="site-header">
+      <nav class="nav container" aria-label="Navegação principal">
+        <a href="index.html#inicio" class="brand">
+          <img class="brand__logo" src="assets/images/bernal-logo.png" alt="Bernal Editorial">
+          <span class="brand__text">
+            <span class="brand__label">Bernal Editorial</span>
+            <span class="brand__name">Professora Cláudia Bernava</span>
+          </span>
+        </a>
+        <div class="nav__links">
+          <a href="index.html#inicio" class="nav__link">Início</a>
+          <a href="livros.html" class="nav__link is-active" aria-current="page">Livros</a>
+          <a href="index.html#cursos" class="nav__link">Cursos</a>
+          <a href="index.html#trabalho" class="nav__link">Trabalho</a>
+          <a href="index.html#sobre" class="nav__link">Sobre</a>
+          <a href="artigos.html" class="nav__link">Artigos e Reflexões</a>
+          <a href="index.html#contato" class="btn btn-primary btn-sm">Contato</a>
+        </div>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- Catálogo de livros -->
+      <section class="shop container">
+        <div class="section-head shop__head reveal">
+          <span class="kicker">Catálogo</span>
+          <h1 class="section-title">Livros de <em>Cláudia Bernava</em></h1>
+          <p class="shop__lead muted">Literatura, educação, ciências humanas e metodologia científica. Clique em um
+            livro para ver as opções de compra.</p>
+        </div>
+
+        <!-- Abas: filtram os livros pelo atributo data-publisher (js/main.js) -->
+        <div class="shop__tabs reveal" role="group" aria-label="Filtrar por editora">
+          <button type="button" class="shop__tab" data-filter="todos" aria-pressed="true">Todos</button>
+          <button type="button" class="shop__tab" data-filter="bernal" aria-pressed="false">Bernal Editorial</button>
+          <button type="button" class="shop__tab" data-filter="outras" aria-pressed="false">Outras editoras</button>
+        </div>
+
+        <ul class="shop__grid reveal" role="list">
+
+          <!-- Livro 1 -->
+          <li class="product" data-publisher="bernal">
+            <button type="button" class="product__open" aria-haspopup="dialog">
+              <span class="product__cover"><img src="assets/images/capa-dias-costurados.png"
+                  alt="Capa do livro Os Dias Costurados em Silêncio" loading="lazy"></span>
+              <span class="product__body">
+                <span class="product__publisher">Bernal Editorial</span>
+                <span class="product__title">Os Dias Costurados em Silêncio</span>
+                <span class="product__meta">Livro físico • Kindle</span>
+                <span class="product__cta">Ver opções</span>
+              </span>
+            </button>
+            <template class="product__details">
+              <span class="tag tag-accent">Literatura memorialista</span>
+              <p class="modal__tagline">Memórias, afetos e permanências.</p>
+              <p class="modal__text">Há lembranças que o tempo não apaga. Permanecem nos objetos, nos gestos, nas
+                casas, nos caminhos de terra, no cheiro do café e nas mãos que sustentaram a vida em silêncio.</p>
+              <div class="modal__actions">
+                <a href="https://a.co/d/0iwnmRiZ" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Livro físico</a>
+                <a href="https://a.co/d/02WrhRlz" class="btn btn-secondary" target="_blank"
+                  rel="noopener noreferrer">Versão Kindle</a>
+              </div>
+            </template>
+          </li>
+
+          <!-- Livro 2 -->
+          <li class="product" data-publisher="bernal">
+            <button type="button" class="product__open" aria-haspopup="dialog">
+              <span class="product__cover"><img src="assets/images/capa-metodologia-ia.jpg"
+                  alt="Capa do livro Metodologia da Pesquisa na Era da Inteligência Artificial" loading="lazy"></span>
+              <span class="product__body">
+                <span class="product__publisher">Bernal Editorial</span>
+                <span class="product__title">Metodologia da Pesquisa na Era da Inteligência Artificial</span>
+                <span class="product__meta">Livro físico • Kindle</span>
+                <span class="product__cta">Ver opções</span>
+              </span>
+            </button>
+            <template class="product__details">
+              <span class="tag tag-accent">Metodologia científica</span>
+              <p class="modal__tagline">Ética, autoria e cidadania na produção do conhecimento.</p>
+              <p class="modal__text">Como pesquisar e escrever com rigor em tempos de inteligência artificial: usar as
+                novas ferramentas com responsabilidade, preservar a autoria e compreender a produção do conhecimento
+                como prática ética e cidadã.</p>
+              <div class="modal__actions">
+                <a href="https://a.co/d/09zD1hjX" class="btn btn-primary" target="_blank"
+                  rel="noopener noreferrer">Livro físico</a>
+                <a href="https://a.co/d/0aXg1zq3" class="btn btn-secondary" target="_blank"
+                  rel="noopener noreferrer">Versão Kindle</a>
+              </div>
+            </template>
+          </li>
+
+          <!-- Livro 3 -->
+          <li class="product" data-publisher="outras">
+            <button type="button" class="product__open" aria-haspopup="dialog">
+              <span class="product__cover"><img src="assets/images/capa_livro3.jpg"
+                  alt="Capa do livro A cidadania burguesa e os limites da democracia" loading="lazy"></span>
+              <span class="product__body">
+                <span class="product__publisher">Lutas Anticapital</span>
+                <span class="product__title">A cidadania burguesa e os limites da democracia</span>
+                <span class="product__meta">E-book (PDF)</span>
+                <span class="product__cta">Ver opções</span>
+              </span>
+            </button>
+            <template class="product__details">
+              <span class="tag tag-accent-2">Lutas Anticapital</span>
+              <p class="modal__text">Publicado pela editora Lutas Anticapital, em formato digital (PDF).</p>
+              <div class="modal__actions">
+                <a href="https://lutasanticapital.com.br/products/pdf-a-cidadania-burguesa-e-os-limites-da-democracia"
+                  class="btn btn-primary" target="_blank" rel="noopener noreferrer">Comprar PDF</a>
+              </div>
+            </template>
+          </li>
+
+          <!-- Livro 4 (capa provisória) -->
+          <li class="product" data-publisher="outras">
+            <button type="button" class="product__open" aria-haspopup="dialog">
+              <span class="product__cover product__cover--text" aria-hidden="true">
+                <span class="product__cover-title">Elementos de Contraposição à Cidadania Burguesa</span>
+                <span class="product__cover-author">Cláudia M. Bernava Aguillar</span>
+              </span>
+              <span class="product__body">
+                <span class="product__publisher">Lutas Anticapital</span>
+                <span class="product__title">Elementos de Contraposição à Cidadania Burguesa nas Práticas Pedagógicas
+                  do Movimento dos Trabalhadores Rurais Sem Terra (MST)</span>
+                <span class="product__meta">Livro</span>
+                <span class="product__cta">Ver opções</span>
+              </span>
+            </button>
+            <template class="product__details">
+              <span class="tag tag-accent-2">Lutas Anticapital</span>
+              <p class="modal__text">Publicado pela editora Lutas Anticapital.</p>
+              <div class="modal__actions">
+                <a href="https://lutasanticapital.com.br/products/elementos-de-contraposicao-a-cidadania-burguesa-nas-praticas-pedagogicas-do-movimento-dos-trabalhadores-rurais-sem-terra-mst"
+                  class="btn btn-primary" target="_blank" rel="noopener noreferrer">Comprar na editora</a>
+              </div>
+            </template>
+          </li>
+
+          <!-- Livro 5 (capa provisória) -->
+          <li class="product" data-publisher="outras">
+            <button type="button" class="product__open" aria-haspopup="dialog">
+              <span class="product__cover product__cover--text product__cover--alt" aria-hidden="true">
+                <span class="product__cover-title">As mulheres nas organizações</span>
+                <span class="product__cover-author">Cláudia M. Bernava Aguillar</span>
+              </span>
+              <span class="product__body">
+                <span class="product__publisher">Lutas Anticapital</span>
+                <span class="product__title">As mulheres nas organizações: informação, cidadania e aprendizagem</span>
+                <span class="product__meta">Livro</span>
+                <span class="product__cta">Ver opções</span>
+              </span>
+            </button>
+            <template class="product__details">
+              <span class="tag tag-accent-2">Lutas Anticapital</span>
+              <p class="modal__text">Publicado pela editora Lutas Anticapital.</p>
+              <div class="modal__actions">
+                <a href="https://lutasanticapital.com.br/products/as-mulheres-nas-organizacoes-informacao-cidadania-e-aprendizagem"
+                  class="btn btn-primary" target="_blank" rel="noopener noreferrer">Comprar na editora</a>
+              </div>
+            </template>
+          </li>
+
+        </ul>
+      </section>
+
+    </main>
+
+    <!-- Modal do livro: preenchido pelo js/main.js com o conteúdo do livro clicado -->
+    <dialog class="modal" id="book-modal" aria-labelledby="book-modal-title">
+      <div class="modal__inner">
+        <button type="button" class="modal__close" aria-label="Fechar">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18" />
+            <path d="m6 6 12 12" />
+          </svg>
+        </button>
+        <div class="modal__cover"></div>
+        <div class="modal__content">
+          <h2 class="modal__title" id="book-modal-title"></h2>
+          <div class="modal__details"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Rodapé -->
+    <footer class="site-footer">
+      <div class="site-footer__inner container">
+        <span class="site-footer__brand">
+          <span class="brand__label">Bernal Editorial</span>
+          <span class="brand__name">Professora <em>Cláudia Bernava</em></span>
+        </span>
+        <span>© <span id="year">2026</span> · autora • professora • pesquisadora</span>
+      </div>
+    </footer>
+
+  </div>
+
+  <script src="js/main.js"></script>
+</body>
+
+</html>

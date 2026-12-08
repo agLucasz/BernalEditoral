@@ -81,8 +81,11 @@
 
   // — Destaca no menu a seção visível —
   const navLinks = document.querySelectorAll('.nav__link');
+  // Só os links internos (#secao) entram aqui; links para outras páginas são ignorados
   const sections = [...navLinks]
-    .map((link) => document.querySelector(link.getAttribute('href')))
+    .map((link) => link.getAttribute('href'))
+    .filter((href) => href.startsWith('#'))
+    .map((href) => document.querySelector(href))
     .filter(Boolean);
 
   if ('IntersectionObserver' in window && sections.length) {
@@ -175,6 +178,51 @@
       if (event.key === 'Escape' && card.classList.contains('is-flipped')) setFlipped(false, true);
     });
   });
+
+  // — Página Livros: abas de filtro por editora —
+  const shopTabs = document.querySelectorAll('.shop__tab');
+  const products = document.querySelectorAll('.product');
+
+  shopTabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.dataset.filter;
+      shopTabs.forEach((t) => t.setAttribute('aria-pressed', String(t === tab)));
+      products.forEach((product) => {
+        product.hidden = filter !== 'todos' && product.dataset.publisher !== filter;
+      });
+    });
+  });
+
+  // — Página Livros: modal com as opções de compra do livro clicado —
+  const modal = document.getElementById('book-modal');
+
+  if (modal && typeof modal.showModal === 'function') {
+    const modalCover = modal.querySelector('.modal__cover');
+    const modalTitle = modal.querySelector('.modal__title');
+    const modalDetails = modal.querySelector('.modal__details');
+
+    products.forEach((product) => {
+      const opener = product.querySelector('.product__open');
+      const details = product.querySelector('.product__details');
+      if (!opener || !details) return;
+
+      opener.addEventListener('click', () => {
+        const cover = product.querySelector('.product__cover').cloneNode(true);
+        cover.querySelectorAll('img').forEach((img) => { img.loading = 'eager'; });
+        modalCover.replaceChildren(cover);
+        modalTitle.textContent = product.querySelector('.product__title').textContent.replace(/\s+/g, ' ').trim();
+        modalDetails.replaceChildren(details.content.cloneNode(true));
+        modal.showModal();
+      });
+    });
+
+    modal.querySelector('.modal__close').addEventListener('click', () => modal.close());
+
+    // Clique fora da caixa (no fundo escuro) fecha o modal
+    modal.addEventListener('click', (event) => {
+      if (event.target === modal) modal.close();
+    });
+  }
 
   // — Ano atual no rodapé —
   const year = document.getElementById('year');
